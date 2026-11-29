@@ -205,7 +205,7 @@ function render() {
     b.className = 'door t-' + door.team + (isOpen ? ' open' : '') + (info.today === n && !testMode ? ' today' : '');
     b.disabled = n > maxOpen;
     b.setAttribute('aria-label', 'Türchen ' + n + ', ' + TEAM[door.team] + (b.disabled ? ', noch gesperrt' : (isOpen ? ', bereits geöffnet' : '')));
-    b.innerHTML = '<span class="n">' + n + '</span><span class="tag">' + TEAM[door.team].split(' ')[0] + '</span>' + (isOpen ? '<span class="tick" aria-hidden="true">✓</span>' : '');
+    b.innerHTML = '<span class="n">' + n + '</span>' + (isOpen ? '<span class="tick" aria-hidden="true">✓</span>' : '');
     b.addEventListener('click', function () { openDoor(n, b); });
     li.appendChild(b);
     grid.appendChild(li);
