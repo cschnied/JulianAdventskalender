@@ -161,6 +161,7 @@ var DOORS = [
   /* 23 */ { team: 'ski', type: 'fact', title: 'Après-Ski', body: 'Après-Ski heißt wörtlich „nach dem Ski“. Damit der Abend gut wird: Erst Skischuhe aus und etwas essen, dann trinken. Zwischen den Getränken ein Wasser, und die Beine kurz dehnen. Die letzte Abfahrt kommt immer vor dem ersten Bier.', task: 'Playlist für die Hütte: Hardwick mit „Sterni Tekk“ und „Lucky Luke“ als Stimmungsmacher.' },
   /* 24 */ { team: 'spa', type: 'fact', title: 'Frohe Weihnachten, Julian!', img: 'foto-24.jpg', alt: 'Erinnerungsfoto von einer Feier', body: 'Dein letztes Türchen ist ein Gutschein für die Therme Bad Salzuflen. Nach Skitag, Handballtraining oder durchfeierter Nacht gibt es nichts Besseres als warmes Wasser und Ruhe. Mia san mia, und Weihnachten ist für alle da. Genieß die Feiertage!' }
 ];
+var ORDER = [10, 6, 13, 21, 11, 24, 2, 18, 8, 19, 9, 15, 12, 17, 20, 3, 22, 5, 7, 4, 16, 23, 14, 1]; // Anzeigereihenfolge im Raster (Türchen-Nummern)
 var YEAR = 2026;
 var KEY = 'julian-advent-2026-open-v3';
 var TESTKEY = 'julian-advent-2026-test';
@@ -194,12 +195,13 @@ function render() {
   var info = todayInfo();
   var maxOpen = testMode ? 24 : info.unlocked;
   grid.innerHTML = '';
-  DOORS.forEach(function (door, i) {
-    var n = i + 1;
+  ORDER.forEach(function (n) {
+    var door = DOORS[n - 1];
     var li = document.createElement('li');
     var b = document.createElement('button');
     var isOpen = opened.indexOf(n) !== -1;
     b.type = 'button';
+    b.dataset.n = n;
     b.className = 'door t-' + door.team + (isOpen ? ' open' : '') + (info.today === n && !testMode ? ' today' : '');
     b.disabled = n > maxOpen;
     b.setAttribute('aria-label', 'Türchen ' + n + ', ' + TEAM[door.team] + (b.disabled ? ', noch gesperrt' : (isOpen ? ', bereits geöffnet' : '')));
@@ -281,7 +283,7 @@ function openDoor(n, btn) {
   close.focus();
   if (opened.indexOf(n) === -1) { opened.push(n); save(KEY, opened); }
   render();
-  lastFocus = grid.children[n - 1].firstChild;
+  lastFocus = grid.querySelector('[data-n="' + n + '"]');
 }
 
 function closeSheet() {
