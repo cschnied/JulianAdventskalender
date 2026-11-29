@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julians Adventskalender</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: 3-Spalten-Raster aus 24 Türchen. Jedes Thema hat eine eigene Türfarbe (Bayern rot, Handball blau/orange, Ski eisblau, Musik violett, Duft rosé, Geld grün, Spiele orange, Egger holzbraun, Therme petrol). Inhalt öffnet als Sheet von unten. */
+:root {
+  --bg: #F2F4F8; --ink: #0E1B3D; --muted: #5A6482; --card: #FFFFFF; --line: #D8DDE8;
+  --ok: #167A3E; --bad: #B3261E;
+  --fcb: #DC052D; --fcb-ink: #FFFFFF; --o-fcb: #DC052D;
+  --hb: #0A2A5E; --hb-ink: #FF9A3C; --o-hb: #0A2A5E;
+  --ski: #0E7CA8; --o-ski: #0E7CA8;
+  --music: #5B2BC0; --music-ink: #F3E9FF; --o-music: #5B2BC0;
+  --duft: #A32B5C; --o-duft: #A32B5C;
+  --geld: #14704A; --o-geld: #14704A;
+  --spiele: #C25A0A; --o-spiele: #B04F05;
+  --egger: #5B4636; --o-egger: #5B4636;
+  --spa: #0F7F7A; --o-spa: #0F7F7A;
+  --gym: #C7B300; --o-gym: #8F8300;
+  --porsche: #3A3F4A; --o-porsche: #3A3F4A;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1020; --ink: #EEF1F8; --muted: #9AA4C0; --card: #141C33; --line: #26304F;
+    --ok: #4CC987; --bad: #FF8A80;
+    --o-fcb: #FF5273; --o-hb: #FFA650; --o-ski: #5BC0E8; --o-music: #A98BFF; --o-duft: #FF7FAE; --o-geld: #4CC987; --o-spiele: #FFA24D; --o-egger: #D2A77D; --o-spa: #4FD1CB; --o-gym: #E6D84A; --o-porsche: #E3C06A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1020; --ink: #EEF1F8; --muted: #9AA4C0; --card: #141C33; --line: #26304F;
+  --ok: #4CC987; --bad: #FF8A80;
+  --o-fcb: #FF5273; --o-hb: #FFA650; --o-ski: #5BC0E8; --o-music: #A98BFF; --o-duft: #FF7FAE; --o-geld: #4CC987; --o-spiele: #FFA24D; --o-egger: #D2A77D; --o-spa: #4FD1CB; --o-gym: #E6D84A; --o-porsche: #E3C06A;
+  color-scheme: dark;
+}
+/* Themenfarben: --c Fläche, --ci Schrift auf der Fläche, --co Farbe für geöffnete Türchen */
+.t-fcb { --c: var(--fcb); --ci: var(--fcb-ink); --co: var(--o-fcb); }
+.t-hb { --c: var(--hb); --ci: var(--hb-ink); --co: var(--o-hb); }
+.t-ski { --c: var(--ski); --ci: #FFFFFF; --co: var(--o-ski); }
+.t-music { --c: var(--music); --ci: var(--music-ink); --co: var(--o-music); }
+.t-duft { --c: var(--duft); --ci: #FFE8F1; --co: var(--o-duft); }
+.t-geld { --c: var(--geld); --ci: #E6FFF1; --co: var(--o-geld); }
+.t-spiele { --c: var(--spiele); --ci: #FFFFFF; --co: var(--o-spiele); }
+.t-egger { --c: var(--egger); --ci: #F6E7D6; --co: var(--o-egger); }
+.t-spa { --c: var(--spa); --ci: #FFFFFF; --co: var(--o-spa); }
+.t-gym { --c: var(--gym); --ci: #1A1700; --co: var(--o-gym); }
+.t-porsche { --c: var(--porsche); --ci: #F0C75E; --co: var(--o-porsche); }
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 520px; margin: 0 auto; }
+header { padding: 8px 0 18px; }
+.kicker { font-family: var(--font-display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: var(--o-fcb); margin: 0 0 4px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 14vw, 64px); line-height: .95; margin: 0; text-transform: uppercase; text-wrap: balance; user-select: none; -webkit-user-select: none; }
+h1 span { color: var(--o-fcb); }
+.status { margin: 12px 0 0; color: var(--muted); font-size: 15px; min-height: 1.5em; }
+.legend { display: flex; gap: 6px 14px; margin: 10px 0 0; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.door {
+  appearance: none; border: 0; width: 100%; aspect-ratio: 1 / 1.08; position: relative; overflow: hidden;
+  border-radius: 10px; cursor: pointer; font-family: var(--font-display); font-weight: 800;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+  background: var(--c); color: var(--ci);
+  transition: transform .15s ease, filter .15s ease;
+}
+/* Mittellinie mit Anstoßkreis */
+.door::before { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; background: currentColor; opacity: .22; }
+.door::after { content: ""; position: absolute; width: 58%; aspect-ratio: 1; border: 2px solid currentColor; opacity: .22; border-radius: 50%; left: 21%; top: 50%; transform: translateY(-50%); }
+.door .n { position: relative; z-index: 1; font-size: clamp(40px, 13vw, 58px); line-height: 1; }
+.door .tag { position: absolute; z-index: 1; left: 8px; bottom: 6px; font-size: 11px; letter-spacing: .1em; font-weight: 600; opacity: .85; text-transform: uppercase; }
+.door:active:not(:disabled) { transform: scale(.96); }
+.door:focus-visible, .btn:focus-visible, .opt:focus-visible, .close:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.door:disabled { cursor: not-allowed; filter: saturate(.35) brightness(.9); opacity: .55; }
+.door.open { background: var(--card); color: var(--co); box-shadow: inset 0 0 0 2px currentColor; }
+.door .tick { position: absolute; right: 8px; top: 6px; z-index: 1; font-size: 14px; font-family: var(--font-body); }
+.door.today:not(.open) { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+footer { margin-top: 22px; color: var(--muted); font-size: 13px; }
+/* Sheet */
+.scrim { position: fixed; inset: 0; background: rgba(5, 10, 25, .6); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
+.sheet {
+  width: 100%; max-width: 520px; max-height: 88%; overflow-y: auto; background: var(--card); color: var(--ink);
+  border-radius: 18px 18px 0 0; padding: 22px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  animation: up .25s ease-out;
+}
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.chip { font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; background: var(--c); color: var(--ci); }
+.close { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+.sheet h2 { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; margin: 6px 0 12px; text-transform: uppercase; text-wrap: balance; }
+.sheet p { margin: 0 0 12px; }
+.kind { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 4px; }
+.opts { display: grid; gap: 8px; margin: 14px 0; }
+.opt { appearance: none; text-align: left; font: inherit; font-weight: 500; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.opt:disabled { cursor: default; }
+.explain { border-left: 3px solid var(--co); padding-left: 12px; color: var(--ink); }
+.list { margin: 0 0 12px; padding-left: 1.2em; }
+.list li { margin: 2px 0; }
+.note { color: var(--muted); font-size: 13px; }
+.photo { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 14px; }
+@media (prefers-reduced-motion: reduce) { .door.today:not(.open) { animation: none; } .sheet { animation: none; } .door { transition: none; } }
+html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Mia san Dezember</p>
+    <h1 id="title">Julians <span>Advents&shy;kalender</span></h1>
+    <p class="status" id="status"></p>
+    <div class="legend" id="legend"></div>
+  </header>
+  <ol class="grid" id="grid"></ol>
+  <footer id="foot">Jeden Tag ab 1. Dezember öffnet sich ein neues Türchen.</footer>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<script>
+// Inhalte: type = fact | quiz | task. team = fcb | hb | ski | music | duft | geld | spiele | egger | spa
+// Optional: list = Aufzählung unter dem Text, task = hervorgehobener Absatz, note = kleiner Hinweis
+var DOORS = [
+  /* 1 */ { team: 'fcb', type: 'quiz', title: 'Rekord-Torjäger', q: 'Wer erzielte in einer Bundesliga-Saison die meisten Tore für Bayern?', opts: ['Gerd Müller', 'Robert Lewandowski', 'Harry Kane'], right: 1, explain: 'Lewandowski traf 2020/21 genau 41-mal und überbot damit Gerd Müllers 40 Tore aus der Saison 1971/72.' },
+  /* 2 */ { team: 'ski', type: 'fact', title: 'Außenski belasten', body: 'Der wichtigste Trick für saubere Kurven: Das Gewicht gehört in der Kurve auf den Außenski, also den talseitigen Ski. Er trägt den Druck, der Innenski läuft locker mit. So greifen die Kanten und du rutschst nicht seitlich weg.', task: 'Übe es auf einer leichten Piste: Lang gezogene Kurven, in jeder Kurve bewusst den Außenski in den Schnee drücken.' },
+  /* 3 */ { team: 'hb', type: 'quiz', title: 'Abwehrformation', q: 'Bei welcher Abwehrformation stehen alle sechs Feldspieler in einer Linie vor dem Torraum?', opts: ['6:0', '5:1', '3:2:1'], right: 0, explain: '6:0. Bei der 5:1 rückt ein Spieler als Vorgezogener heraus, bei der 3:2:1 staffeln sich die Spieler in drei Reihen. Die 6:0 ist die kompakteste, aber auch die passivste Variante.' },
+  /* 4 */ { team: 'ski', type: 'fact', title: 'Après-Ski', body: 'Après-Ski heißt wörtlich „nach dem Ski“. Damit der Abend gut wird: Erst Skischuhe aus und etwas essen, dann trinken. Zwischen den Getränken ein Wasser, und die Beine kurz dehnen. Die letzte Abfahrt kommt immer vor dem ersten Bier.', task: 'Playlist für die Hütte: Hardwick mit „Sterni Tekk“ und „Lucky Luke“ als Stimmungsmacher.', note: 'Beliebte Tracks laut Viberate.' },
+  /* 5 */ { team: 'geld', type: 'fact', title: 'ETF und Sparplan', body: 'Ein ETF bündelt viele Aktien in einem Wertpapier. Ein Welt-ETF auf den MSCI World enthält rund 1.400 Unternehmen aus Industrieländern. Das verteilt das Risiko, statt alles auf eine Firma zu setzen. Dazu drei Regeln: auf die laufenden Kosten (TER) achten, in Jahren statt Wochen denken und regelmäßig investieren, zum Beispiel per Sparplan. Vorher gehört eine Rücklage für Notfälle aufs Konto.', note: 'Keine Anlageberatung. Kurse schwanken, Verluste sind möglich. Investiere nur Geld, das du lange nicht brauchst.' },
+  /* 6 */ { team: 'duft', type: 'fact', title: 'Duft-Tipp: Intense', body: 'Dein Ambassador ist süß, fruchtig, würzig und holzig: Apfel, Mandarine, Kardamom, Lavendel, Vanille und Amber, laut Parfumo. Meine direkte Empfehlung für den nächsten Flakon: Gisada Ambassador Intense. Er kommt aus derselben Reihe und gilt als ähnlicher Duft.', task: 'Bevor du kaufst: Auf die Haut sprühen, nicht reiben und ein paar Stunden tragen. Die Basis zeigt sich erst später.', note: 'Quelle: Parfumo.' },
+  /* 7 */ { team: 'hb', type: 'quiz', title: 'Zeitstrafen', q: 'Nach der wievielten Zeitstrafe (2 Minuten) gegen denselben Spieler gibt es die Disqualifikation?', opts: ['Nach der zweiten', 'Nach der dritten', 'Nach der vierten'], right: 1, explain: 'Nach der dritten Zeitstrafe ist Schluss für den Spieler. Das Team spielt dann noch zwei Minuten in Unterzahl, danach darf wieder ein Spieler aufgefüllt werden.' },
+  /* 8 */ { team: 'egger', type: 'quiz', title: 'Spanplatte und Recycling', q: 'Wie viel des Holzes in Egger-Spanplatten kann aus Recycling stammen, zum Beispiel aus Altmöbeln oder Paletten?', opts: ['Etwa 5 %', 'Bis zu 30 %', 'Mindestens 90 %'], right: 1, explain: 'Bis zu 30 %. Außerdem nutzen Spanplatten Reste wie Späne, Sägemehl und Äste. Dadurch steigt die Holzausbeute von rund 40 % auf rund 80 %.', note: 'Quelle: trend.at Unternehmensprofil.' },
+  /* 9 */ { team: 'gym', type: 'fact', title: 'Mehr Kraft im Gym', body: 'Muskeln wachsen, wenn der Reiz steigt. Das Prinzip heißt progressive Überlastung: Erhöhe nach und nach Gewicht, Wiederholungen oder Sätze. Setz auf Grundübungen wie Kniebeuge, Kreuzheben, Bankdrücken und Klimmzug. Dazu gehören Schlaf und genug Eiweiß, in Studien liegt der Richtwert bei etwa 1,6 g pro Kilogramm Körpergewicht.', task: 'Für Handballer: Schulter und Rumpf stärken. Face Pulls und Außenrotation mit leichtem Gewicht gelten als gute Vorbeugung für die Wurfschulter.', note: 'Kein medizinischer Rat. Bei Schmerzen frag einen Trainer oder Arzt.' },
+  /* 10 */ { team: 'ski', type: 'quiz', title: 'Wohin schaust du?', q: 'Wohin sollte dein Blick beim Skifahren gehen?', opts: ['Auf die Skispitzen', 'Weit voraus in Fahrtrichtung', 'Auf die Bindung'], right: 1, explain: 'Weit voraus. Der Körper folgt dem Blick, und du erkennst Hindernisse und Geländewechsel früher. Wer auf die Skispitzen schaut, fährt unruhig und steht oft zu weit hinten.', note: 'Dazu: Hände vor den Körper, Schienbeine am Schuh anlehnen.' },
+  /* 11 */ { team: 'porsche', type: 'quiz', title: 'Porsche 911', q: 'Warum heißt der Porsche 911 nicht 901, wie bei seiner Vorstellung 1963?', opts: ['Peugeot hatte sich dreistellige Nummern mit Null in der Mitte schützen lassen', 'Die 901 galt als Unglückszahl', 'Es war ein Druckfehler im Prospekt'], right: 0, explain: 'Peugeot besaß die Rechte an solchen Modellnummern. Der Wagen wurde 1963 auf der IAA in Frankfurt als 901 gezeigt und kam 1964 als 911 in den Handel. Typisch seit damals: ein Sechszylinder-Boxermotor im Heck.' },
+  /* 12 */ { team: 'music', type: 'fact', title: 'Hardtekk-Tipps', body: 'Hardwick ist ein deutscher Künstler aus dem Hardtekk- und Hardtechno-Umfeld. Meine Empfehlungen, in dieser Reihenfolge:', list: ['Hardwick: „Eisberg“', 'Hardwick: „7 Mann“', 'Hardwick: „Lucky Luke“', 'r0pss: „How Do You Do (HardTekk)“', 'r0pss: „If U Think I’m Pretty (HardTekk)“', 'Jeff Germita: „Im So Lucky (HardTekk)“'], note: 'Beliebte Tracks laut Viberate, zum Teil Hardtekk-Versionen bekannter Songs.' },
+  /* 13 */ { team: 'geld', type: 'quiz', title: 'Die 72er-Regel', q: 'Dein Geld wächst mit 6 % pro Jahr. Wie lange dauert es ungefähr, bis es sich verdoppelt?', opts: ['6 Jahre', '12 Jahre', '24 Jahre'], right: 1, explain: 'Etwa 12 Jahre. Teile 72 durch den Zinssatz: 72 ÷ 6 = 12. Das ist eine Faustformel für den Zinseszins. Je früher du anfängst, desto mehr Verdopplungen schaffst du.', note: 'Beispielrechnung, keine Renditeprognose. Keine Anlageberatung.' },
+  /* 14 */ { team: 'hb', type: 'fact', title: 'Schnelle Mitte und 7 gegen 6', body: 'Zwei Mittel, mit denen Mannschaften Druck machen. Bei der Schnellen Mitte holt sich das Team nach einem Gegentor sofort den Ball und spielt den Anwurf, bevor sich die Abwehr sortiert hat. Beim 7 gegen 6 geht der Torwart für einen zusätzlichen Feldspieler raus, der Angriff hat dann Überzahl.', task: 'Das Risiko: Bei Ballverlust droht der Wurf ins leere Tor. Rückzug und Abstimmung entscheiden.' },
+  /* 15 */ { team: 'duft', type: 'fact', title: 'Duft-Tipp: Alternativen', body: 'Laut Parfumo sind dem Ambassador auch diese Düfte ähnlich. Meine Empfehlung für Abwechslung: Dior Sauvage, den bekannten Klassiker, den es als Eau de Toilette, Eau de Parfum und Parfum gibt. Wenn das Budget groß ist: Erba Pura von Xerjoff.', task: 'Tipp für Winter und Abende: Süße und würzige Düfte wie diese wirken in der Kälte besonders gut. Kleine Proben lohnen sich vor dem großen Flakon.', note: 'Quelle: Parfumo.' },
+  /* 16 */ { team: 'ski', type: 'fact', title: 'Tempo ohne Bremsen', body: 'Wer schneller wird, als er will, bremst oft mit dem Pflug oder rutscht quer. Besser: Kurven sauber zu Ende fahren. Der Schwung läuft bergauf aus, und du verlierst Tempo durch den Bogen, nicht durch Reibung. Je steiler, desto runder die Kurve.', task: 'Setze den Stock rhythmisch mit dem Beginn jeder Kurve ein. Das gibt dir Takt und Gleichgewicht.' },
+  /* 17 */ { team: 'fcb', type: 'quiz', title: 'Held von Mailand', q: 'Wer hielt im Champions-League-Finale 2001 drei Elfmeter im Shootout gegen Valencia?', opts: ['Oliver Kahn', 'Manuel Neuer', 'Sepp Maier'], right: 0, explain: 'Oliver Kahn. Bayern gewann das Finale in Mailand im Elfmeterschießen mit 5:4.' },
+  /* 18 */ { team: 'egger', type: 'fact', title: 'Egger in Daten', body: 'Fritz Egger senior, ein Sägewerksbesitzer aus Tirol, startete 1961 in St. Johann in Tirol das erste Spanplattenwerk. Sieben eigene Biomassekraftwerke verbrennen heute Holz, das sich nicht recyceln lässt, und sparen laut trend.at rund 746.000 Tonnen CO2 pro Jahr. In Brilon läuft seit 1990 ein Spanplattenwerk, dort startete 2006 auch der Direktdruck-Boden (DPR).', note: 'Quellen: Firmenchronik egger.com, trend.at.' },
+  /* 19 */ { team: 'gym', type: 'quiz', title: 'Satzpause', q: 'Wie lange solltest du bei schweren Grundübungen zwischen den Sätzen pausieren?', opts: ['Etwa 30 Sekunden', 'Etwa 2 bis 3 Minuten', 'Etwa 10 Minuten'], right: 1, explain: 'Etwa 2 bis 3 Minuten. Bei schweren Sätzen erholst du dich so genug, um im nächsten Satz wieder viel Gewicht zu bewegen. Kurze Pausen passen eher zu leichten Übungen.', note: 'Richtwert, kein individueller Trainingsplan.' },
+  /* 20 */ { team: 'ski', type: 'task', title: 'Ski-Fit', body: 'Vor dem Skiurlaub lohnt sich Training für die Oberschenkel. Eine Runde: 30 Sekunden Kniebeugen, 30 Sekunden Wandsitzen, 30 Sekunden Plank, dann 30 Sekunden Pause.', task: 'Schaffst du drei Runden? Mach sie heute, bevor du das Handy weglegst.' },
+  /* 21 */ { team: 'spiele', type: 'fact', title: 'Spieleabend-Tipps', body: 'Drei Spiele, die bei einem Abend mit Freunden funktionieren, alle als Spiel des Jahres ausgezeichnet:', list: ['Codenames (2016): zwei Teams, Wortassoziationen, ab vier Leuten am besten', 'Just One (2019): kooperativ, 3 bis 7 Personen, in zwei Minuten erklärt', 'Azul (2018): 2 bis 4 Personen, ruhig und taktisch'], task: 'Zu zweit oder zu dritt: nimm Azul. Mit großer Runde: Codenames.' },
+  /* 22 */ { team: 'geld', type: 'fact', title: 'Steuern sparen', body: 'Kapitalerträge wie Zinsen, Dividenden und Kursgewinne sind bis zum Sparerpauschbetrag steuerfrei. Er liegt für Einzelpersonen zuletzt bei 1.000 Euro pro Jahr. Damit er greift, musst du deiner Bank oder deinem Broker einen Freistellungsauftrag erteilen. Das geht meist in der App in wenigen Minuten.', note: 'Keine Steuer- oder Anlageberatung. Prüf den aktuellen Betrag bei deiner Bank oder dem Finanzamt.' },
+  /* 23 */ { team: 'hb', type: 'fact', title: 'WM 2027 in Deutschland', body: 'Anfang 2027 findet die Handball-Weltmeisterschaft der Männer in Deutschland statt. Das deutsche Team spielt die Vorrunde in München, also fast bei den Bayern vor der Haustür.' },
+  /* 24 */ { team: 'spa', type: 'fact', title: 'Frohe Weihnachten, Julian!', img: 'foto-24.jpg', alt: 'Erinnerungsfoto von einer Feier', body: 'Dein letztes Türchen ist ein Gutschein für die Therme Bad Salzuflen. Nach Skitag, Handballtraining oder durchfeierter Nacht gibt es nichts Besseres als warmes Wasser und Ruhe.', note: 'Mia san mia, und Weihnachten ist für alle da. Genieß die Feiertage!' }
+];
+var YEAR = 2026;
+var KEY = 'julian-advent-2026-open-v3';
+var TESTKEY = 'julian-advent-2026-test';
+var TEAM = { fcb: 'FC Bayern', hb: 'Handball', ski: 'Ski', music: 'Musik', duft: 'Duft', geld: 'Geld', spiele: 'Spiele', egger: 'Egger', gym: 'Gym', porsche: 'Porsche', spa: 'Therme' };
+
+function load(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+
+var opened = load(KEY) || [];
+var testMode = load(TESTKEY) === true;
+
+// Lokales Datum auf dem Gerät. Türchen n öffnet ab dem n. Dezember des Jahres.
+function todayInfo() {
+  var d = new Date();
+  var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  if (y > YEAR || (y === YEAR && m === 11 && day > 24)) return { unlocked: 24, before: false, today: 0, daysLeft: 0 };
+  if (y < YEAR || m < 11) {
+    var start = new Date(YEAR, 11, 1);
+    var left = Math.round((start - new Date(y, m, day)) / 86400000);
+    return { unlocked: 0, before: true, today: 0, daysLeft: left };
+  }
+  return { unlocked: Math.min(day, 24), before: false, today: day <= 24 ? day : 0, daysLeft: 0 };
+}
+
+var grid = document.getElementById('grid');
+var statusEl = document.getElementById('status');
+var scrim = document.getElementById('scrim');
+var lastFocus = null;
+
+// Legende
+(function () {
+  var lg = document.getElementById('legend');
+  Object.keys(TEAM).forEach(function (k) {
+    if (k === 'spa') return;
+    var s = document.createElement('span');
+    s.className = 't-' + k;
+    s.innerHTML = '<i></i>' + TEAM[k];
+    lg.appendChild(s);
+  });
+})();
+
+function render() {
+  var info = todayInfo();
+  var maxOpen = testMode ? 24 : info.unlocked;
+  grid.innerHTML = '';
+  DOORS.forEach(function (door, i) {
+    var n = i + 1;
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    var isOpen = opened.indexOf(n) !== -1;
+    b.type = 'button';
+    b.className = 'door t-' + door.team + (isOpen ? ' open' : '') + (info.today === n && !testMode ? ' today' : '');
+    b.disabled = n > maxOpen;
+    b.setAttribute('aria-label', 'Türchen ' + n + ', ' + TEAM[door.team] + (b.disabled ? ', noch gesperrt' : (isOpen ? ', bereits geöffnet' : '')));
+    b.innerHTML = '<span class="n">' + n + '</span><span class="tag">' + TEAM[door.team].split(' ')[0] + '</span>' + (isOpen ? '<span class="tick" aria-hidden="true">✓</span>' : '');
+    b.addEventListener('click', function () { openDoor(n, b); });
+    li.appendChild(b);
+    grid.appendChild(li);
+  });
+  var count = opened.length;
+  if (testMode) statusEl.textContent = 'Testmodus: alle Türchen offen. ' + count + ' von 24 geöffnet.';
+  else if (info.before) statusEl.textContent = info.daysLeft === 1 ? 'Morgen geht’s los: Türchen 1 öffnet am 1. Dezember.' : 'Noch ' + info.daysLeft + ' Tage bis Türchen 1 am 1. Dezember.';
+  else if (info.today) statusEl.textContent = 'Heute ist Türchen ' + info.today + ' dran. ' + count + ' von 24 geöffnet.';
+  else statusEl.textContent = count + ' von 24 geöffnet.';
+}
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function openDoor(n, btn) {
+  var door = DOORS[n - 1];
+  lastFocus = btn;
+  scrim.innerHTML = '';
+  var sheet = el('div', 'sheet t-' + door.team);
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', 'Türchen ' + n);
+  var top = el('div', 'sheet-top');
+  top.appendChild(el('span', 'chip', 'Türchen ' + n + ' · ' + TEAM[door.team]));
+  var close = el('button', 'close', '✕');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Schließen');
+  close.addEventListener('click', closeSheet);
+  top.appendChild(close);
+  sheet.appendChild(top);
+  var kindLabel = door.type === 'quiz' ? 'Quiz' : door.type === 'task' ? 'Challenge' : 'Wissen';
+  sheet.appendChild(el('p', 'kind', kindLabel));
+  sheet.appendChild(el('h2', null, door.title));
+
+  if (door.type === 'quiz') {
+    sheet.appendChild(el('p', null, door.q));
+    var opts = el('div', 'opts');
+    var explain = el('p', 'explain', '');
+    explain.hidden = true;
+    door.opts.forEach(function (t, idx) {
+      var o = el('button', 'opt', t);
+      o.type = 'button';
+      o.addEventListener('click', function () {
+        Array.prototype.forEach.call(opts.children, function (c, ci) {
+          c.disabled = true;
+          if (ci === door.right) c.classList.add('right');
+        });
+        if (idx !== door.right) o.classList.add('wrong');
+        explain.textContent = (idx === door.right ? 'Richtig! ' : 'Knapp daneben. ') + door.explain;
+        explain.hidden = false;
+      });
+      opts.appendChild(o);
+    });
+    sheet.appendChild(opts);
+    sheet.appendChild(explain);
+  } else {
+    if (door.img) {
+      var im = document.createElement('img');
+      im.className = 'photo';
+      im.src = door.img;
+      im.alt = door.alt || '';
+      sheet.appendChild(im);
+    }
+    sheet.appendChild(el('p', null, door.body));
+    if (door.list) {
+      var ul = el('ul', 'list');
+      door.list.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      sheet.appendChild(ul);
+    }
+    if (door.task) sheet.appendChild(el('p', 'explain', door.task));
+  }
+  if (door.note) sheet.appendChild(el('p', 'note', door.note));
+  scrim.appendChild(sheet);
+  scrim.hidden = false;
+  document.body.style.overflow = 'hidden';
+  close.focus();
+  if (opened.indexOf(n) === -1) { opened.push(n); save(KEY, opened); }
+  render();
+  lastFocus = grid.children[n - 1].firstChild;
+}
+
+function closeSheet() {
+  scrim.hidden = true;
+  scrim.innerHTML = '';
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+scrim.addEventListener('click', function (e) { if (e.target === scrim) closeSheet(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !scrim.hidden) closeSheet(); });
+
+// Testmodus: fünfmal schnell auf die Überschrift tippen.
+var taps = 0, tapTimer = null;
+document.getElementById('title').addEventListener('click', function () {
+  taps++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(function () { taps = 0; }, 900);
+  if (taps >= 5) {
+    taps = 0;
+    testMode = !testMode;
+    save(TESTKEY, testMode);
+    render();
+  }
+});
+
+render();
+</script>
+
+</body>
+</html>
